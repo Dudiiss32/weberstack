@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Weber Stack">
+  <rect width="512" height="512" rx="96" fill="#faf9fb"/>
+  <g fill="none" stroke-width="47" stroke-linecap="round"
+     transform="translate(256 256) scale(0.669) translate(-966 -701)">
+    <path stroke="#10302b" d="M677 479 936 613M994 613 1255 479M677 634 936 768M994 768 1255 634"/>
+    <path stroke="#8c52ff" d="M677 789 936 923M994 923 1255 789"/>
+  </g>
+</svg>
