@@ -425,7 +425,7 @@ header.site.scrolled{box-shadow:0 6px 0 var(--color-paper-3)}
 .legal a{color:var(--color-accent);text-decoration:underline}
 .grid-2,.grid-3,.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.card.profile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-xl);align-items:center}
+.card.profile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-xl);align-items:start}
 pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--color-muted);white-space:pre-wrap;overflow-wrap:anywhere}
 /* ---------- Responsivo ---------- */
 @media(max-width:1000px){
@@ -471,6 +471,9 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
   .spec .when{display:none}
 }
 
+.foto-sobre{width:160px;height:160px;background:var(--color-accent);border:var(--rule-bar) solid var(--color-ink);overflow:hidden;display:grid;place-items:center;color:var(--color-accent-ink);font-family:var(--font-display);font-weight:700;font-size:2.2rem}
+.foto-sobre img{width:100%;height:100%;object-fit:cover;display:block}
+
 /* ---------- Página Perfil ---------- */
 .perfil-topo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--space-2xl);align-items:start}
 .perfil-foto{display:grid;place-items:center;aspect-ratio:4/5;background:var(--color-accent);border:var(--rule-bar) solid var(--color-ink);box-shadow:var(--shadow-card);overflow:hidden}
@@ -495,10 +498,12 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
 /* No celular a regra geral some com a coluna .when do spec; aqui a data do curso
    é informação essencial, então ela volta e passa para baixo do nome. */
 @media(max-width:520px){
-  #cursosTabela .when{display:block;text-align:left;font-family:var(--font-outlier);font-size:var(--text-xs);padding-top:0}
-  #cursosTabela .name{padding-bottom:var(--space-2xs)}
-  #cursosTabela tr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline}
-  #cursosTabela .code{grid-row:span 2}
+  #cursosTabela tr{display:block;padding:var(--space-md) var(--space-lg);border-bottom:var(--rule-hair) solid var(--color-rule)}
+  #cursosTabela tr:last-child{border-bottom:0}
+  #cursosTabela tr:hover{background:none}
+  #cursosTabela td{display:block;padding:0;border:0;text-align:left}
+  #cursosTabela .code{margin-bottom:var(--space-2xs)}
+  #cursosTabela .when{font-family:var(--font-outlier);font-size:var(--text-xs);margin-top:var(--space-xs)}
 }
 </style>
 </head>
@@ -646,6 +651,31 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
     </div>
   </section>
 
+  <!-- Quem faz: resumo do perfil, logo depois dos projetos -->
+  <section class="block" style="background:var(--bg-soft)">
+    <div class="container">
+      <div class="perfil-topo">
+        <div class="perfil-foto">
+          <span aria-hidden="true">EW</span>
+          <img src="assets/foto-eduarda.jpg" alt="Eduarda Weber, desenvolvedora e fundadora da Weber Stack" width="400" height="500" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
+          <p class="perfil-cargo">Quem vai cuidar do seu projeto</p>
+          <h2>Eduarda Weber</h2>
+          <p class="lead" style="margin-top:var(--space-md)">Desenvolvedora e fundadora da Weber Stack. Você fala direto comigo, do primeiro contato ao site no ar: sem intermediário e sem termo técnico desnecessário.</p>
+          <p style="color:var(--color-muted)">Trabalho como desenvolvedora em uma empresa de software e, na Weber Stack, atendo negócios daqui de Bento Gonçalves e região, e de todo o Brasil de forma remota.</p>
+          <div class="tags" style="margin:var(--space-lg) 0">
+            <span class="tag">Bento Gonçalves, RS</span><span class="tag">Técnica em Informática para Internet, IFRS</span><span class="tag">Cursando Engenharia de Software, UCS</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="#perfil" data-go="perfil">Ver formação e cursos</a>
+            <a class="btn btn-wa" href="https://wa.me/5554996782420" target="_blank" rel="noopener" data-wa="Olá, Duda! Vi o site da Weber Stack e quero falar com você sobre um projeto."><svg aria-hidden="true" width="18" height="18"><use href="#i-wa"/></svg> Falar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- DEPOIMENTOS: voltam quando houver depoimentos reais de clientes
   <section class="block" style="background:var(&#45;&#45;bg-soft)">
     <div class="container">
@@ -714,16 +744,14 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
           <p style="color:var(--text-2)">Acreditamos que tecnologia boa é aquela que aproxima: aproxima empresas de clientes, ideias de resultados e pessoas de novas oportunidades no ambiente digital.</p>
         </div>
         <div class="spec-card">
-          <h3 class="spec-title">valores.json</h3>
+          <h3 class="spec-title">quem_faz.json</h3>
           <pre class="mono values">{
-  <span class="tok-f">"qualidade"</span>: <span class="tok-s">"em cada detalhe"</span>,
-  <span class="tok-f">"transparencia"</span>: <span class="tok-s">"do orçamento à entrega"</span>,
-  <span class="tok-f">"comprometimento"</span>: <span class="tok-s">"com o seu resultado"</span>,
-  <span class="tok-f">"criatividade"</span>: <span class="tok-s">"em cada solução"</span>,
-  <span class="tok-f">"comunicacao"</span>: <span class="tok-s">"clara e constante"</span>,
-  <span class="tok-f">"seguranca"</span>: <span class="tok-s">"em todas as camadas"</span>,
-  <span class="tok-f">"evolucao"</span>: <span class="tok-s">"constante"</span>,
-  <span class="tok-f">"foco"</span>: <span class="tok-s">"experiência do usuário"</span>
+  <span class="tok-f">"onde"</span>: <span class="tok-s">"Bento Gonçalves, RS"</span>,
+  <span class="tok-f">"atendimento"</span>: <span class="tok-s">"a região e todo o Brasil, remoto"</span>,
+  <span class="tok-f">"formacao"</span>: <span class="tok-s">"Técnico em Informática para Internet, IFRS"</span>,
+  <span class="tok-f">"cursando"</span>: <span class="tok-s">"Engenharia de Software, UCS"</span>,
+  <span class="tok-f">"trabalho"</span>: <span class="tok-s">"desenvolvedora em uma empresa de software"</span>,
+  <span class="tok-f">"no_ar"</span>: <span class="tok-s">"bellopratas925.com.br"</span>
 }</pre>
         </div>
       </div>
@@ -735,12 +763,14 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
         <h2>Por trás do código</h2>
       </div>
       <div class="card profile">
-        <div style="width:120px;height:120px;border-radius:0;background:var(--color-accent);display:grid;place-items:center;color:var(--color-paper);font-family:var(--font-display);font-weight:800;font-size:2.2rem">EW</div>
+        <div class="foto-sobre"><img src="assets/foto-eduarda-quadrada.jpg" alt="Eduarda Weber" width="320" height="320" onerror="this.parentElement.textContent='EW'"></div>
         <div>
           <h3 style="font-size:1.3rem">Eduarda Weber</h3>
-          <p style="color:var(--blue);font-weight:600;font-size:.9rem;margin-bottom:10px">Desenvolvedora web &amp; fundadora da Weber Stack</p>
-          <p style="color:var(--text-2);font-size:.92rem;margin-bottom:14px">Desenvolvedora de sistemas e sites. No dia a dia trabalho com PL/SQL, Python e AWS, e estou sempre estudando algo novo, agora com foco em segurança. Gosto de transformar problemas reais em interfaces simples de usar.</p>
-          <div class="tags" style="margin-bottom:18px"><span class="tag">HTML, CSS e JavaScript</span><span class="tag">Python</span><span class="tag">AWS</span><span class="tag">PL/SQL</span><span class="tag">Oracle APEX</span><span class="tag">SQL tuning</span><span class="tag">MCP e APIs</span></div>
+          <p style="color:var(--blue);font-weight:600;font-size:.9rem;margin-bottom:4px">Desenvolvedora web &amp; fundadora da Weber Stack</p>
+          <p style="color:var(--text-2);font-size:.86rem;margin-bottom:10px">Bento Gonçalves, RS &middot; atendo a região e todo o Brasil de forma remota</p>
+          <p style="color:var(--text-2);font-size:.92rem;margin-bottom:14px">Trabalho como desenvolvedora em uma empresa de software e, na Weber Stack, cuido do seu projeto do começo ao fim. Na prática: um site que abre rápido no celular, um catálogo que o cliente usa sem se perder, o pedido chegando direto no seu WhatsApp e os dados do seu negócio protegidos.</p>
+          <div class="tags" style="margin-bottom:14px"><span class="tag">Sites rápidos no celular</span><span class="tag">Catálogo e pedidos</span><span class="tag">Integração com WhatsApp</span><span class="tag">Painel para acompanhar</span><span class="tag">Segurança dos dados</span></div>
+          <p style="color:var(--text-2);font-size:.8rem;margin-bottom:18px">No código: HTML, CSS, JavaScript, Python, PL/SQL, Oracle APEX e AWS. A lista completa está na <a href="#perfil" data-go="perfil" style="color:var(--blue)">página de perfil</a>.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-primary btn-sm" href="#perfil" data-go="perfil">Formação e cursos</a>
             <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/maria-eduarda-bello-weber-960641303/" target="_blank" rel="noopener">LinkedIn</a>
