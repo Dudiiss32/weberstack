@@ -812,6 +812,16 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
         <table class="spec" id="cursosTabela"></table>
         <p>Posso enviar os certificados em PDF a quem pedir.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <div class="section-head">
+        <h2>Atividades acadêmicas</h2>
+        <p>Onde apliquei o que aprendi fora da sala de aula.</p>
+      </div>
+      <div class="grid-2" id="atividadesGrid"></div>
       <div class="cta-band" style="margin-top:60px">
         <h2>Vamos conversar sobre o seu projeto?</h2>
         <p>Sem custo e sem compromisso no primeiro contato.</p>
@@ -1104,6 +1114,10 @@ const CONHECIMENTOS=[
  {ic:"i-shield",t:"Estudando agora",items:["Cibersegurança","Boas práticas de segurança"]},
  {ic:"i-user",t:"Outros",items:["Pacote Office","VBA no Excel","Inglês intermediário","Autodidata"]}
 ];
+const ATIVIDADES=[
+ {nivel:"IFRS · 2024",t:"Clube de Programação: espaço de apoio discente",inst:"Projeto de apoio a estudantes",d:"Auxiliei colegas com dúvidas de programação. Explicar um problema para outra pessoa é o que consolida o que eu sei, e foi aí que aprendi a colaborar no desenvolvimento dos outros."},
+ {nivel:"IFRS · nov/2024",t:"Mostra Técnico-Científica (MTC)",inst:"Apresentação em estande, 6h",d:"Apresentei o trabalho “Clube de Programação: espaço de apoio discente” na modalidade estande, de 7 a 9 de novembro de 2024."}
+];
 const CURSOS=[
  {t:"Cibersegurança",inst:"AWS e DIO",ch:"em andamento"},
  {t:"Programador Web",inst:"IFRS, campus Bento Gonçalves",ch:"200h · jan/2022"},
@@ -1147,6 +1161,7 @@ document.addEventListener("click",e=>{const q=e.target.closest(".faq-q");if(!q)r
 /* ---- Perfil ---- */
 $("#formacaoGrid").innerHTML=FORMACAO.map(f=>`<div class="card form-item"><span class="nivel">${f.nivel}</span><h3>${f.t}</h3><p class="inst">${f.inst}</p><p class="per">${f.per}</p><p style="color:var(--text-2);font-size:.92rem;margin-top:var(--space-sm)">${f.d}</p></div>`).join("");
 $("#conhecGrid").innerHTML=CONHECIMENTOS.map(c=>`<div class="card conhec-card"><span class="ic"><svg aria-hidden="true" width="22" height="22"><use href="#${c.ic}"/></svg></span><h3>${c.t}</h3><ul>${c.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+$("#atividadesGrid").innerHTML=ATIVIDADES.map(a=>`<div class="card form-item"><span class="nivel">${a.nivel}</span><h3>${a.t}</h3><p class="inst">${a.inst}</p><p style="color:var(--text-2);font-size:.92rem;margin-top:var(--space-sm)">${a.d}</p></div>`).join("");
 $("#cursosTabela").innerHTML=CURSOS.map((c,i)=>`<tr><td class="code">C-${String(i+1).padStart(2,"0")}</td><td class="name">${c.t}<br><span style="font-weight:400;color:var(--color-muted);font-size:var(--text-sm)">${c.inst}</span></td><td class="when">${c.ch}</td></tr>`).join("");
 
 $("#processGrid").innerHTML=PROCESS.map((s,i)=>`<div class="step"><span class="n">${String(i+1).padStart(2,"0")}</span><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join("");
