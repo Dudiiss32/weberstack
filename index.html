@@ -3,13 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weber Stack: transformando ideias em soluções digitais</title>
-<meta name="description" content="A Weber Stack cria sites modernos e responsivos e cuida do Instagram do seu negócio. Atendimento direto com a desenvolvedora.">
-<meta property="og:title" content="Weber Stack: desenvolvimento de sites, sistemas e aplicativos">
-<meta property="og:description" content="Transformamos suas ideias em experiências digitais.">
+<title>Weber Stack: criação de sites em Bento Gonçalves e região</title>
+<meta name="description" content="Criação de sites e gestão de Instagram em Bento Gonçalves e região, na Serra Gaúcha. Atendimento remoto para todo o Brasil, direto com a desenvolvedora.">
+<meta property="og:title" content="Weber Stack: sites e sistemas em Bento Gonçalves e região">
+<meta property="og:description" content="Sites, sistemas e Instagram para negócios de Bento Gonçalves e região. Também atendo todo o Brasil de forma remota.">
 <meta property="og:site_name" content="Weber Stack">
 <meta property="og:url" content="https://weberstack.com.br/">
 <link rel="canonical" href="https://weberstack.com.br/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Weber Stack",
+  "url": "https://weberstack.com.br/",
+  "description": "Criação de sites, sistemas e gestão de Instagram. Base em Bento Gonçalves/RS, com atendimento remoto para todo o Brasil.",
+  "telephone": "+55-54-99678-2420",
+  "email": "mariaeduardaweber509@gmail.com",
+  "founder": { "@type": "Person", "name": "Maria Eduarda Bello Weber" },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bento Gonçalves",
+    "addressRegion": "RS",
+    "addressCountry": "BR"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Bento Gonçalves" },
+    { "@type": "AdministrativeArea", "name": "Serra Gaúcha" },
+    { "@type": "AdministrativeArea", "name": "Rio Grande do Sul" },
+    { "@type": "Country", "name": "Brasil" }
+  ],
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  }],
+  "sameAs": [
+    "https://www.instagram.com/weberstack/",
+    "https://www.linkedin.com/in/maria-eduarda-bello-weber-960641303/",
+    "https://github.com/Dudiiss32"
+  ]
+}
+</script>
 <meta name="google-site-verification" content="1mYbB3RNwvWSQMZm02c5eD6g9wAUAd2vfYAOkuw-BrE">
 <meta name="theme-color" content="#F3F1EA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22610 420 710 570%22%3E%3Cg fill=%22none%22 stroke-width=%2270%22 stroke-linecap=%22round%22%3E%3Cpath stroke=%22%2310302b%22 d=%22M677 479 936 613M994 613 1255 479M677 634 936 768M994 768 1255 634%22/%3E%3Cpath stroke=%22%238c52ff%22 d=%22M677 789 936 923M994 923 1255 789%22/%3E%3C/g%3E%3C/svg%3E">
@@ -435,6 +470,36 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
   .spec td{padding:var(--space-sm) var(--space-md)}
   .spec .when{display:none}
 }
+
+/* ---------- Página Perfil ---------- */
+.perfil-topo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--space-2xl);align-items:start}
+.perfil-foto{display:grid;place-items:center;aspect-ratio:4/5;background:var(--color-accent);border:var(--rule-bar) solid var(--color-ink);box-shadow:var(--shadow-card);overflow:hidden}
+.perfil-foto img{grid-area:1/1;width:100%;height:100%;object-fit:cover;display:block}
+.perfil-foto span{grid-area:1/1;font-family:var(--font-display);font-weight:700;font-size:3.4rem;color:var(--color-accent-ink);letter-spacing:-.02em}
+.perfil-cargo{color:var(--color-accent);font-weight:600;font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.08em;margin-bottom:var(--space-sm)}
+.perfil-local{display:flex;gap:var(--space-md);flex-wrap:wrap;margin:var(--space-lg) 0;font-size:var(--text-sm);color:var(--color-muted)}
+.form-item .nivel{font-family:var(--font-outlier);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--color-accent);display:block;margin-bottom:var(--space-2xs)}
+.form-item .inst{font-size:var(--text-sm);color:var(--color-muted);margin:var(--space-2xs) 0}
+.form-item .per{font-family:var(--font-outlier);font-size:var(--text-xs);color:var(--color-ink-2)}
+.conhec-card ul{list-style:none;margin:var(--space-sm) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2xs) var(--space-xs)}
+.conhec-card li{font-size:var(--text-sm);color:var(--color-muted);padding:2px 0}
+.conhec-card li::after{content:"·";margin-left:var(--space-xs);color:var(--color-rule)}
+.conhec-card li:last-child::after{content:""}
+/* O p base tem max-width em ch; dentro do spec-card isso cortava a régua do rodapé */
+#page-perfil .spec-card p{max-width:none}
+#page-perfil .lead{margin-bottom:var(--space-md)}
+@media(max-width:760px){
+  .perfil-topo{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}
+  .perfil-foto{max-width:260px}
+}
+/* No celular a regra geral some com a coluna .when do spec; aqui a data do curso
+   é informação essencial, então ela volta e passa para baixo do nome. */
+@media(max-width:520px){
+  #cursosTabela .when{display:block;text-align:left;font-family:var(--font-outlier);font-size:var(--text-xs);padding-top:0}
+  #cursosTabela .name{padding-bottom:var(--space-2xs)}
+  #cursosTabela tr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline}
+  #cursosTabela .code{grid-row:span 2}
+}
 </style>
 </head>
 <body>
@@ -473,6 +538,7 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
       <a href="#portfolio" data-go="portfolio">Portfólio</a>
       <a href="#processo" data-go="processo">Processo</a>
       <a href="#sobre" data-go="sobre">Sobre</a>
+      <a href="#perfil" data-go="perfil">Perfil</a>
       <a href="#contato" data-go="contato">Contato</a>
     </nav>
     <div class="nav-actions">
@@ -488,6 +554,7 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
   <a href="#portfolio" data-go="portfolio">Portfólio</a>
   <a href="#processo" data-go="processo">Processo</a>
   <a href="#sobre" data-go="sobre">Sobre</a>
+  <a href="#perfil" data-go="perfil">Perfil</a>
   <a href="#faq" data-go="faq">Perguntas frequentes</a>
   <a href="#contato" data-go="contato">Contato</a>
   <a class="btn btn-primary" href="#orcamento" data-go="orcamento" style="justify-content:center">Solicitar orçamento</a>
@@ -500,14 +567,15 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
     <div class="container hero-grid">
       <div>
         <h1>Site profissional e Instagram em dia.</h1>
-        <p class="lead">Eu crio sites rápidos e cuido do Instagram do seu negócio.</p>
+        <p class="lead">Eu crio sites rápidos e cuido do Instagram do seu negócio. Atendo primeiro Bento Gonçalves e região, e também todo o Brasil de forma remota.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#orcamento" data-go="orcamento">Solicitar orçamento</a>
           <a class="btn btn-ghost" href="#portfolio" data-go="portfolio">Ver portfólio</a>
-          <a class="btn btn-wa" href="https://wa.me/5554996782420" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18"><use href="#i-wa"/></svg> WhatsApp</a>
+          <a class="btn btn-wa" href="https://wa.me/5554996782420" target="_blank" rel="noopener" data-wa="Olá, Duda! Vi o site da Weber Stack e quero conversar sobre um projeto."><svg aria-hidden="true" width="18" height="18"><use href="#i-wa"/></svg> WhatsApp</a>
         </div>
         <div class="hero-tags">
-          <span><b>Mobile</b> first</span>
+          <span><b>Bento Gonçalves</b> e região</span>
+          <span><b>Brasil</b> todo, remoto</span>
           <span><b>Site</b> + Instagram</span>
           <span><b>Suporte</b> após a entrega</span>
         </div>
@@ -600,7 +668,7 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
         <p>Conte o que você imagina e receba uma proposta personalizada, sem compromisso.</p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative">
           <a class="btn btn-primary" href="#orcamento" data-go="orcamento">Solicitar orçamento</a>
-          <a class="btn btn-wa" href="https://wa.me/5554996782420" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18"><use href="#i-wa"/></svg> Falar no WhatsApp</a>
+          <a class="btn btn-wa" href="https://wa.me/5554996782420" target="_blank" rel="noopener" data-wa="Olá, Duda! Vi o site da Weber Stack e quero falar sobre o meu projeto antes de pedir um orçamento."><svg aria-hidden="true" width="18" height="18"><use href="#i-wa"/></svg> Falar no WhatsApp</a>
         </div>
       </div>
     </div>
@@ -674,6 +742,7 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
           <p style="color:var(--text-2);font-size:.92rem;margin-bottom:14px">Desenvolvedora de sistemas e sites. No dia a dia trabalho com PL/SQL, Python e AWS, e estou sempre estudando algo novo, agora com foco em segurança. Gosto de transformar problemas reais em interfaces simples de usar.</p>
           <div class="tags" style="margin-bottom:18px"><span class="tag">HTML, CSS e JavaScript</span><span class="tag">Python</span><span class="tag">AWS</span><span class="tag">PL/SQL</span><span class="tag">Oracle APEX</span><span class="tag">SQL tuning</span><span class="tag">MCP e APIs</span></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary btn-sm" href="#perfil" data-go="perfil">Formação e cursos</a>
             <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/maria-eduarda-bello-weber-960641303/" target="_blank" rel="noopener">LinkedIn</a>
             <a class="btn btn-ghost btn-sm" href="https://github.com/Dudiiss32" target="_blank" rel="noopener">GitHub</a>
           </div>
@@ -682,6 +751,79 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
     </div>
   </section>
 </div>
+<!-- ================= PERFIL ================= -->
+<div class="page" id="page-perfil">
+  <section class="block">
+    <div class="container">
+      <div class="perfil-topo">
+        <!-- A foto: troque o arquivo em assets/foto-eduarda.jpg.
+             Se o arquivo não existir, o onerror tira a <img> e sobram as iniciais. -->
+        <div class="perfil-foto">
+          <span aria-hidden="true">EW</span>
+          <img src="assets/foto-eduarda.jpg" alt="Maria Eduarda Bello Weber" width="400" height="500" onerror="this.remove()">
+        </div>
+        <div>
+          <p class="perfil-cargo">Desenvolvedora e fundadora da Weber Stack</p>
+          <h2>Maria Eduarda Bello Weber</h2>
+          <p class="lead" style="margin-top:var(--space-md)">Técnica em Informática para Internet, cursando Engenharia de Software e trabalhando com desenvolvimento de sistemas. Gosto de transformar problemas reais em interfaces simples de usar.</p>
+          <p style="color:var(--color-muted)">No dia a dia trabalho com PL/SQL e Oracle APEX, Python e AWS, e sigo estudando por conta: hoje o foco é segurança da informação. A Weber Stack nasceu dessa vontade de resolver, do começo ao fim, o problema digital de quem está perto de mim.</p>
+          <div class="perfil-local">
+            <span><b>Bento Gonçalves/RS</b>, Serra Gaúcha</span>
+            <span>Atendimento remoto para <b>todo o Brasil</b></span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-wa" href="https://wa.me/5554996782420" target="_blank" rel="noopener" data-wa="Olá, Duda! Vi a sua página de perfil no site da Weber Stack e gostaria de falar com você."><svg aria-hidden="true" width="18" height="18"><use href="#i-wa"/></svg> WhatsApp</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/maria-eduarda-bello-weber-960641303/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/Dudiiss32" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="background:var(--bg-soft)">
+    <div class="container">
+      <div class="section-head">
+        <h2>Formação</h2>
+        <p>O que estou estudando agora e o que já está concluído.</p>
+      </div>
+      <div class="grid-2" id="formacaoGrid"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <div class="section-head">
+        <h2>Conhecimentos</h2>
+        <p>As linguagens, bancos e ferramentas que uso no trabalho e nos projetos.</p>
+      </div>
+      <div class="grid-3" id="conhecGrid"></div>
+    </div>
+  </section>
+
+  <section class="block" style="background:var(--bg-soft)">
+    <div class="container">
+      <div class="section-head">
+        <h2>Cursos e certificações</h2>
+        <p>Cursos concluídos com certificado, e o que está em andamento.</p>
+      </div>
+      <div class="spec-card">
+        <h3 class="spec-title">certificados</h3>
+        <table class="spec" id="cursosTabela"></table>
+        <p>Posso enviar os certificados em PDF a quem pedir.</p>
+      </div>
+      <div class="cta-band" style="margin-top:60px">
+        <h2>Vamos conversar sobre o seu projeto?</h2>
+        <p>Sem custo e sem compromisso no primeiro contato.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative">
+          <a class="btn btn-primary" href="#orcamento" data-go="orcamento">Solicitar orçamento</a>
+          <a class="btn btn-wa" href="https://wa.me/5554996782420" target="_blank" rel="noopener" data-wa="Olá, Duda! Vi o seu perfil no site da Weber Stack e quero conversar sobre um projeto."><svg aria-hidden="true" width="18" height="18"><use href="#i-wa"/></svg> Falar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ================= PORTFÓLIO ================= -->
 <div class="page" id="page-portfolio">
   <section class="block">
@@ -808,9 +950,10 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
             <p style="margin-top:10px">E-mail: <a href="mailto:mariaeduardaweber509@gmail.com"><b>mariaeduardaweber509@gmail.com</b></a></p>
             <p>WhatsApp: <b>(54) 99678-2420</b></p>
             <p>Segunda a sexta, das 9h às 18h</p>
-            <p>Atendimento 100% online para todo o Brasil</p>
+            <p><b>Bento Gonçalves e região:</b> dá para combinar uma conversa presencial</p>
+            <p><b>Resto do Brasil:</b> atendimento 100% remoto, por WhatsApp, e-mail e chamada de vídeo</p>
             <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
-              <a class="btn btn-wa btn-sm" href="https://wa.me/5554996782420" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16"><use href="#i-wa"/></svg> WhatsApp</a>
+              <a class="btn btn-wa btn-sm" href="https://wa.me/5554996782420" target="_blank" rel="noopener" data-wa="Olá, Duda! Vi o site da Weber Stack e gostaria de tirar uma dúvida."><svg aria-hidden="true" width="16" height="16"><use href="#i-wa"/></svg> WhatsApp</a>
               <a class="btn btn-ghost btn-sm" href="https://www.instagram.com/weberstack/" target="_blank" rel="noopener">Instagram</a>
               <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/maria-eduarda-bello-weber-960641303/" target="_blank" rel="noopener">LinkedIn</a>
             </div>
@@ -881,15 +1024,16 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
       <div>
         <a href="#home" data-go="home" class="brand" style="margin-bottom:14px"><svg class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg><span class="wordmark">weberstack</span></a>
         <p>Transformando ideias em soluções digitais. Sites, sistemas e aplicativos desenvolvidos de forma personalizada para conectar sua marca ao mundo digital.</p>
+        <p>Base em Bento Gonçalves/RS, atendendo a cidade e a região. Todo o Brasil de forma remota.</p>
       </div>
       <div><h4>Navegação</h4>
-        <a href="#servicos" data-go="servicos">Serviços</a><a href="#portfolio" data-go="portfolio">Portfólio</a><a href="#processo" data-go="processo">Processo</a><a href="#sobre" data-go="sobre">Sobre</a><a href="#faq" data-go="faq">Perguntas frequentes</a>
+        <a href="#servicos" data-go="servicos">Serviços</a><a href="#portfolio" data-go="portfolio">Portfólio</a><a href="#processo" data-go="processo">Processo</a><a href="#sobre" data-go="sobre">Sobre</a><a href="#perfil" data-go="perfil">Perfil</a><a href="#faq" data-go="faq">Perguntas frequentes</a>
       </div>
       <div><h4>Comece agora</h4>
         <a href="#orcamento" data-go="orcamento">Solicitar orçamento</a>
       </div>
       <div><h4>Contato</h4>
-        <a href="#contato" data-go="contato">Fale conosco</a><a href="https://wa.me/5554996782420" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/weberstack/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/maria-eduarda-bello-weber-960641303/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Dudiiss32" target="_blank" rel="noopener">GitHub</a>
+        <a href="#contato" data-go="contato">Fale conosco</a><a href="https://wa.me/5554996782420" target="_blank" rel="noopener" data-wa="Olá, Duda! Vim pelo rodapé do site da Weber Stack e quero falar com você.">WhatsApp</a><a href="https://www.instagram.com/weberstack/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/maria-eduarda-bello-weber-960641303/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Dudiiss32" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -899,12 +1043,14 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5554996782420" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true" width="28" height="28"><use href="#i-wa"/></svg></a>
+<a class="wa-float" href="https://wa.me/5554996782420" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" data-wa="Olá, Duda! Estou no site da Weber Stack e quero falar sobre um projeto."><svg aria-hidden="true" width="28" height="28"><use href="#i-wa"/></svg></a>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-bg" id="modalBg"><div class="modal" id="modalBox" role="dialog" aria-modal="true"></div></div>
 <script>
 /* WhatsApp: troque só aqui (DDI + DDD + número, só dígitos) */
 const WHATS="5554996782420";
+/* Mensagem padrão de quem clica num botão do WhatsApp sem mensagem própria */
+const WA_PADRAO="Olá, Duda! Vim pelo site da Weber Stack e gostaria de falar sobre um projeto.";
 function waLink(txt){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(txt)}
 
 /* ================= DADOS ================= */
@@ -933,6 +1079,7 @@ const PROJECTS=[
  {n:"Integração com gerenciador de tarefas",cat:"Sistemas",g:"var(--color-paper-2)",d:"Integração em Python com uma ferramenta interna de gestão de tarefas",tech:["Python","Integração de APIs"],prob:"As tarefas precisavam conversar com outra ferramenta interna, sem trabalho manual.",sol:"Desenvolvi a integração em Python entre os sistemas e o gerenciador de tarefas criado por um colega.",feat:"Integração entre sistemas, automação"}
 ];
 const FAQ=[
+ ["Você atende fora de Bento Gonçalves?","Atendo, sim. A minha base é Bento Gonçalves e região, na Serra Gaúcha, onde dá para combinar uma conversa presencial. Fora daí, atendo todo o Brasil de forma remota, por WhatsApp, e-mail e chamada de vídeo, com a mesma aprovação sua em cada etapa."],
  ["Quanto custa criar um site?","O valor depende do tipo de projeto, das funcionalidades e dos prazos. Um site institucional simples tem um investimento diferente de uma loja virtual ou de um sistema. Por isso trabalhamos com orçamento personalizado, preencha o formulário e receba uma proposta sob medida, sem compromisso."],
  ["Quanto tempo demora?","Landing pages costumam levar de 1 a 3 semanas; sites institucionais, de 3 a 6 semanas; lojas, sistemas e aplicativos variam conforme o escopo. O prazo é definido junto com você no planejamento."],
  ["O site funcionará no celular?","Sim. Todos os projetos são desenvolvidos com abordagem mobile first: funcionam bem em celulares, tablets e computadores."],
@@ -943,6 +1090,26 @@ const FAQ=[
  ["Existe suporte após a entrega?","Sim. Todo projeto inclui um período de suporte, e oferecemos planos de manutenção mensal para atualização e evolução contínua."],
  ["É possível desenvolver uma solução personalizada?","Com certeza, é a nossa especialidade. Sistemas, integrações e fluxos sob medida para o seu processo de trabalho."],
  ["Quais formas de pagamento são aceitas?","Pix, transferência e cartão, com possibilidade de parcelamento por etapas do projeto (ex.: entrada + parcelas por entrega)."]
+];
+/* Perfil: formação, conhecimentos e cursos. Dados em um lugar só, para editar sem mexer no HTML. */
+const FORMACAO=[
+ {nivel:"Graduação, em andamento",t:"Engenharia de Software",inst:"UCS, campus Bento Gonçalves",per:"conclusão prevista em jan/2030",d:"Curso de bacharelado, focado em engenharia, arquitetura e qualidade de software."},
+ {nivel:"Ensino médio técnico, concluído",t:"Técnico em Informática para Internet",inst:"IFRS, campus Bento Gonçalves",per:"concluído em dez/2025",d:"Formação técnica em desenvolvimento web: front-end, back-end, banco de dados e projeto integrador."}
+];
+const CONHECIMENTOS=[
+ {ic:"i-code",t:"Front-end",items:["HTML","CSS","JavaScript","React (básico)"]},
+ {ic:"i-gear",t:"Back-end",items:["PL/SQL","Python","PHP","Laravel"]},
+ {ic:"i-layers",t:"Banco de dados",items:["Oracle","MySQL","SQL tuning","JasperReports"]},
+ {ic:"i-plug",t:"Plataformas e ferramentas",items:["Oracle APEX","AWS","Git e GitHub","APIs e MCP"]},
+ {ic:"i-shield",t:"Estudando agora",items:["Cibersegurança","Boas práticas de segurança"]},
+ {ic:"i-user",t:"Outros",items:["Pacote Office","VBA no Excel","Inglês intermediário","Autodidata"]}
+];
+const CURSOS=[
+ {t:"Cibersegurança",inst:"AWS e DIO",ch:"em andamento"},
+ {t:"Programador Web",inst:"IFRS, campus Bento Gonçalves",ch:"200h · jan/2022"},
+ {t:"Montagem e manutenção de computadores",inst:"Datamais, Centro de Formação Profissional",ch:"54h · out/2021"},
+ {t:"Inglês intermediário A",inst:"SindiSerp-BG",ch:"dez/2025"},
+ {t:"Inglês pré-intermediário A",inst:"SindiSerp-BG",ch:"54h · dez/2023"}
 ];
 const PROCESS=[
  ["Contato inicial","Você conta sua ideia por WhatsApp, formulário ou e-mail."],
@@ -977,10 +1144,15 @@ function faqHtml(arr){return arr.map(([q,a])=>`<div class="faq-item"><button cla
 $("#homeFaq").innerHTML=faqHtml(FAQ.slice(0,4));
 $("#allFaq").innerHTML=faqHtml(FAQ);
 document.addEventListener("click",e=>{const q=e.target.closest(".faq-q");if(!q)return;const it=q.parentElement;const open=it.classList.toggle("open");q.setAttribute("aria-expanded",open);q.querySelector(".pm").textContent=open?"−":"+"});
+/* ---- Perfil ---- */
+$("#formacaoGrid").innerHTML=FORMACAO.map(f=>`<div class="card form-item"><span class="nivel">${f.nivel}</span><h3>${f.t}</h3><p class="inst">${f.inst}</p><p class="per">${f.per}</p><p style="color:var(--text-2);font-size:.92rem;margin-top:var(--space-sm)">${f.d}</p></div>`).join("");
+$("#conhecGrid").innerHTML=CONHECIMENTOS.map(c=>`<div class="card conhec-card"><span class="ic"><svg aria-hidden="true" width="22" height="22"><use href="#${c.ic}"/></svg></span><h3>${c.t}</h3><ul>${c.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+$("#cursosTabela").innerHTML=CURSOS.map((c,i)=>`<tr><td class="code">C-${String(i+1).padStart(2,"0")}</td><td class="name">${c.t}<br><span style="font-weight:400;color:var(--color-muted);font-size:var(--text-sm)">${c.inst}</span></td><td class="when">${c.ch}</td></tr>`).join("");
+
 $("#processGrid").innerHTML=PROCESS.map((s,i)=>`<div class="step"><span class="n">${String(i+1).padStart(2,"0")}</span><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join("");
 
 /* ================= ROUTER ================= */
-const PAGES=["home","servicos","sobre","portfolio","processo","orcamento","contato","faq","privacidade"];
+const PAGES=["home","servicos","sobre","perfil","portfolio","processo","orcamento","contato","faq","privacidade"];
 function go(page){
   if(!PAGES.includes(page))page="home";
   $$(".page").forEach(p=>p.classList.remove("active"));
@@ -993,7 +1165,12 @@ function go(page){
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();go(a.dataset.go)});
 window.addEventListener("hashchange",()=>go(location.hash.slice(1)||"home"));
 go(location.hash.slice(1)||"home");
-document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{if(a.id!=="quoteWa")a.href="https://wa.me/"+WHATS});
+/* Cada link do WhatsApp leva a mensagem do seu data-wa; sem data-wa, usa a padrão.
+   O #quoteWa fica de fora porque o formulário de orçamento monta o texto na hora. */
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{
+  if(a.id==="quoteWa")return;
+  a.href=waLink(a.dataset.wa||WA_PADRAO);
+});
 $("#hambBtn").addEventListener("click",()=>$("#mobileMenu").classList.toggle("open"));
 
 /* tema */
