@@ -1,6 +1,6 @@
 # assets
 
-Coloque aqui a sua foto de perfil com o nome **`foto-eduarda.jpg`**.
+A foto de perfil do site é a **`foto-eduarda.jpg`**. Para trocar, substitua o arquivo mantendo o nome.
 
 - A página Perfil (`#perfil`) procura por `assets/foto-eduarda.jpg`.
 - Recorte em retrato, proporção 4:5 (ex.: 800 x 1000 px). O CSS usa
