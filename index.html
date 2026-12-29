@@ -477,6 +477,24 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
 .foto-sobre{width:160px;height:160px;background:var(--color-accent);border:var(--rule-bar) solid var(--color-ink);overflow:hidden;display:grid;place-items:center;color:var(--color-accent-ink);font-family:var(--font-display);font-weight:700;font-size:2.2rem}
 .foto-sobre img{width:100%;height:100%;object-fit:cover;display:block}
 
+/* Capa do projeto: print do site quando existe, senão o nome. */
+.proj-cover-img{padding:0;overflow:hidden}
+.proj-cover-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+
+/* ---------- Ilustrações em aquarela ---------- */
+.ilustra-destaque{margin:0 auto;max-width:460px}
+.ilustra-grid{display:grid;gap:var(--space-lg);grid-template-columns:repeat(3,1fr);margin-top:var(--space-lg)}
+.ilustra-fig{margin:0;padding:var(--space-sm);border:var(--rule-bar) solid var(--color-ink);background:var(--color-plate)}
+/* A altura vai na própria imagem, em pixels: altura percentual não resolve
+   dentro de um item de grid. object-fit:contain mostra a pintura inteira,
+   sem cortar a assinatura e sem esticar. */
+.ilustra-fig img{display:block;width:100%;height:280px;object-fit:contain}
+.ilustra-destaque .ilustra-fig img{height:400px}
+.ilustra-nota{margin-top:var(--space-md);color:var(--color-muted);font-size:var(--text-sm)}
+.ilustra-cta{margin-top:var(--space-lg)}
+@media(max-width:760px){.ilustra-fig img{height:210px}.ilustra-destaque .ilustra-fig img{height:320px}}
+@media(max-width:520px){.ilustra-grid{grid-template-columns:1fr 1fr}.ilustra-fig img{height:170px}.ilustra-destaque .ilustra-fig img{height:280px}}
+
 /* ---------- Página Perfil ---------- */
 .perfil-topo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--space-2xl);align-items:start}
 .perfil-foto{display:grid;place-items:center;aspect-ratio:4/5;background:var(--color-accent);border:var(--rule-bar) solid var(--color-ink);box-shadow:var(--shadow-card);overflow:hidden}
@@ -651,6 +669,26 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
       </div>
       <div class="grid-3" id="homeProjects"></div>
       <div style="text-align:center;margin-top:36px"><a class="btn btn-ghost" href="#portfolio" data-go="portfolio">Ver todos os projetos</a></div>
+    </div>
+  </section>
+
+  <!-- Ilustrações em aquarela: entram logo depois dos projetos -->
+  <section class="block" id="ilustracoes">
+    <div class="container">
+      <div class="section-head">
+        <h2>Pintado à mão, só pro seu negócio</h2>
+        <p>Além de criar o site, eu também pinto. Posso fazer ilustrações exclusivas em aquarela com a cara da sua marca: seus produtos, sua loja ou até o seu pet. Nada de imagem pronta que aparece em mil sites iguais.</p>
+      </div>
+      <div class="ilustra-destaque">
+        <figure class="ilustra-fig"><img src="assets/salsicha.jpg" alt="Aquarela de um cachorro salsicha de olhos azuis, com pelagem marrom e branca, deitado com as patas à frente" loading="lazy" decoding="async" width="589" height="700"></figure>
+      </div>
+      <div class="ilustra-grid">
+        <figure class="ilustra-fig"><img src="assets/periquito.jpg" alt="Aquarela de um periquito azul e branco pousado num galho" loading="lazy" decoding="async" width="520" height="700"></figure>
+        <figure class="ilustra-fig"><img src="assets/cafe.jpg" alt="Aquarela de uma xícara de café sobre o pires, vista de cima, com marcas de café no papel" loading="lazy" decoding="async" width="495" height="700"></figure>
+        <figure class="ilustra-fig"><img src="assets/girassol.jpg" alt="Aquarela de um girassol com folhas verdes sobre um fundo azul" loading="lazy" decoding="async" width="548" height="700"></figure>
+      </div>
+      <p class="ilustra-nota">Ilustrações são opcionais, com valor sob consulta.</p>
+      <div class="ilustra-cta"><a class="btn btn-primary" href="https://wa.me/5554996782420" target="_blank" rel="noopener" data-wa="Olá, Duda! Vi suas ilustrações no site e quero saber mais."><svg aria-hidden="true" width="18" height="18"><use href="#i-wa"/></svg> Quero um site com ilustração</a></div>
     </div>
   </section>
 
@@ -1109,11 +1147,11 @@ const SERVICES=[
 ];
 const PROJECTS=[
  /* Só projetos reais. */
- {n:"Bello Pratas 925",cat:"Sites",url:"https://bellopratas925.com.br/",g:"var(--color-paper-2)",d:"Catálogo online de joias em prata, com reserva para retirar na loja",tech:["Catálogo com filtros","Carrinho de reserva","WhatsApp","Área da gerente"],prob:"A loja de joias em prata de Bento Gonçalves precisava mostrar todas as peças com preço e receber pedidos sem depender só de mensagens.",sol:"Uma vitrine com filtros por categoria, tamanho e preço, busca por nome e seção de ofertas. A cliente monta o carrinho, reserva as peças e combina a retirada na loja pelo WhatsApp.",feat:"Filtros por categoria, tamanho e preço, busca, ofertas com desconto, reserva para retirar na loja, área da gerente"},
+ {n:"Bello Pratas 925",cat:"Sites",url:"https://bellopratas925.com.br/",img:"assets/capa-bellopratas.jpg",g:"var(--color-paper-2)",d:"Catálogo online de joias em prata, com reserva para retirar na loja",tech:["Catálogo com filtros","Carrinho de reserva","WhatsApp","Área da gerente"],prob:"A loja de joias em prata de Bento Gonçalves precisava mostrar todas as peças com preço e receber pedidos sem depender só de mensagens.",sol:"Uma vitrine com filtros por categoria, tamanho e preço, busca por nome e seção de ofertas. A cliente monta o carrinho, reserva as peças e combina a retirada na loja pelo WhatsApp.",feat:"Filtros por categoria, tamanho e preço, busca, ofertas com desconto, reserva para retirar na loja, área da gerente"},
  {n:"Weber Escavações",cat:"Sites",g:"var(--color-paper-2)",d:"Site de uma empresa de terraplanagem, com pedido de orçamento e painel para acompanhar os pedidos",tech:["Orçamento com fotos do terreno","Painel com status dos pedidos","WhatsApp direto","Funciona no celular"],prob:"A empresa de terraplanagem de Bento Gonçalves só aparecia no Instagram e recebia pedidos soltos por telefone e WhatsApp, sem um lugar para mostrar serviços e máquinas.",sol:"Um site que apresenta os serviços, as máquinas e os trabalhos feitos. O cliente pede orçamento por um formulário (pode mandar até 3 fotos do terreno) e o pedido chega organizado num painel, onde a empresa marca se já entrou em contato, orçou ou fechou.",feat:"Orçamento com fotos do terreno, painel com status dos pedidos, WhatsApp direto, funciona no celular"},
- {n:"Doces da Rô",cat:"Sites",ctx:"Projeto conceito",url:"https://doces-da-ro.weberstack.workers.dev/",g:"var(--color-paper-2)",d:"Site de confeitaria por encomenda, com agenda que controla quantos pedidos cabem em cada dia",tech:["Agenda que trava o dia lotado","Encomenda pronta no WhatsApp","Painel da loja","Funciona no celular"],prob:"Uma confeitaria caseira que trabalha por encomenda recebe tudo solto no WhatsApp: é fácil perder pedido e fácil aceitar mais encomendas do que dá conta de entregar no mesmo dia.",sol:"O cliente escolhe o doce, a quantidade e a data num calendário que só mostra os dias realmente livres, respeitando a antecedência mínima, os dias fechados e a lotação do dia. No fim, abre o WhatsApp com a mensagem da encomenda já escrita. A confeiteira acompanha tudo num painel com a agenda do mês, onde marca o sinal recebido, a entrega feita, cancela ou bloqueia um dia.",feat:"Calendário com dias lotados e bloqueados, antecedência mínima, cardápio com filtro por categoria, encomenda pronta no WhatsApp, painel com agenda do mês e cálculo do sinal"},
+ {n:"Doces da Rô",cat:"Sites",ctx:"Projeto conceito",url:"https://doces-da-ro.weberstack.workers.dev/",img:"assets/capa-docesdaro.jpg",g:"var(--color-paper-2)",d:"Site de confeitaria por encomenda, com agenda que controla quantos pedidos cabem em cada dia",tech:["Agenda que trava o dia lotado","Encomenda pronta no WhatsApp","Painel da loja","Funciona no celular"],prob:"Uma confeitaria caseira que trabalha por encomenda recebe tudo solto no WhatsApp: é fácil perder pedido e fácil aceitar mais encomendas do que dá conta de entregar no mesmo dia.",sol:"O cliente escolhe o doce, a quantidade e a data num calendário que só mostra os dias realmente livres, respeitando a antecedência mínima, os dias fechados e a lotação do dia. No fim, abre o WhatsApp com a mensagem da encomenda já escrita. A confeiteira acompanha tudo num painel com a agenda do mês, onde marca o sinal recebido, a entrega feita, cancela ou bloqueia um dia.",feat:"Calendário com dias lotados e bloqueados, antecedência mínima, cardápio com filtro por categoria, encomenda pronta no WhatsApp, painel com agenda do mês e cálculo do sinal"},
  {n:"@bello_pratas_925",cat:"Instagram",url:"https://www.instagram.com/bello_pratas_925/",g:"var(--color-paper-2)",d:"Gestão do Instagram da loja de joias, desde o início do perfil",tech:["3 posts por semana","Reels","Legendas","Identidade do perfil"],prob:"A loja estava começando no Instagram e precisava de um perfil bonito e de postagens com constância.",sol:"Reorganizei o perfil para ficar com cara de marca e passei a cuidar do conteúdo: três posts por semana, Reels e as legendas de cada um.",feat:"Perfil reorganizado, calendário de 3 posts por semana, Reels, legendas"},
- {n:"Weber Stack",cat:"Sites",url:"https://weberstack.com.br/",g:"var(--color-paper-2)",d:"O site da minha própria marca, feito do zero",tech:["Orçamento em etapas","WhatsApp direto","Funciona no celular","Modo escuro"],prob:"Eu precisava de um lugar para apresentar meus serviços e receber pedidos de orçamento direto do Instagram.",sol:"Site em uma página só, pensado primeiro para o celular, com formulário de orçamento em etapas e WhatsApp sempre à mão.",feat:"Mobile first, modo escuro, orçamento em etapas, perguntas frequentes"},
+ {n:"Weber Stack",cat:"Sites",url:"https://weberstack.com.br/",img:"assets/capa-weberstack.jpg",g:"var(--color-paper-2)",d:"O site da minha própria marca, feito do zero",tech:["Orçamento em etapas","WhatsApp direto","Funciona no celular","Modo escuro"],prob:"Eu precisava de um lugar para apresentar meus serviços e receber pedidos de orçamento direto do Instagram.",sol:"Site em uma página só, pensado primeiro para o celular, com formulário de orçamento em etapas e WhatsApp sempre à mão.",feat:"Mobile first, modo escuro, orçamento em etapas, perguntas frequentes"},
  /* Projetos feitos no meu trabalho: sem nome de cliente, sem dados e sem código */
  {n:"MCPs para clientes e vendas",cat:"Sistemas",ctx:"Trabalho em empresa de software",g:"var(--color-paper-2)",d:"Servidores MCP que conectam assistentes de IA aos sistemas da empresa",tech:["Python","AWS","MCP"],prob:"Clientes e o time de vendas precisavam consultar os sistemas da empresa direto de um assistente de IA.",sol:"Desenvolvi um projeto completo de servidores MCP (Model Context Protocol) voltados a clientes e a vendas, usando IA como apoio no desenvolvimento.",feat:"Servidores MCP, integração com os sistemas da empresa, hospedagem na AWS"},
  {n:"API e MCP de inventário de infra",cat:"Sistemas",ctx:"Trabalho em empresa de software",g:"var(--color-paper-2)",d:"Uma API de inventário de infraestrutura e um MCP interno para consultá-la",tech:["Python","AWS","MCP"],prob:"O time precisava de um jeito organizado de consultar o inventário de infraestrutura da empresa.",sol:"Criei uma API para o inventário e estou desenvolvendo um MCP interno que usa essa API, para a consulta ser feita por um assistente de IA.",feat:"API própria, MCP interno, em desenvolvimento"},
@@ -1174,14 +1212,18 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 function svc(s){return `<div class="card"><span class="ic"><svg aria-hidden="true" width="22" height="22"><use href="#${s.ic}"/></svg></span><h3>${s.t}</h3><p>${s.d}</p><a class="link" href="#orcamento" data-go="orcamento">Solicitar este serviço →</a></div>`}
 $("#homeServices").innerHTML=SERVICES.slice(0,4).map(svc).join("");
 $("#allServices").innerHTML=SERVICES.map(svc).join("");
-function projCard(p,i){return `<div class="card proj" onclick="openProj(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openProj(${i})"><div class="proj-cover" style="background:${p.g}">${p.n}</div><div class="proj-body"><span class="proj-cat">${p.cat}${p.ctx?`<span class="proj-ctx">${p.ctx}</span>`:""}</span><h3>${p.n}</h3><p style="color:var(--text-2);font-size:.9rem">${p.d}</p><div class="tags">${p.tech.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div></div>`}
+/* A capa mostra o print do site quando o projeto tem um; senão, o nome, como antes. */
+function projCapa(p,estilo){const e=estilo?";"+estilo:"";return p.img
+ ? `<div class="proj-cover proj-cover-img" style="background:${p.g}${e}"><img src="${p.img}" alt="Tela inicial do site ${p.n}" loading="lazy" decoding="async" width="800" height="358"></div>`
+ : `<div class="proj-cover" style="background:${p.g}${e}">${p.n}</div>`}
+function projCard(p,i){return `<div class="card proj" onclick="openProj(${i})" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openProj(${i})">${projCapa(p)}<div class="proj-body"><span class="proj-cat">${p.cat}${p.ctx?`<span class="proj-ctx">${p.ctx}</span>`:""}</span><h3>${p.n}</h3><p style="color:var(--text-2);font-size:.9rem">${p.d}</p><div class="tags">${p.tech.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div></div>`}
 $("#homeProjects").innerHTML=PROJECTS.slice(0,3).map((p)=>projCard(p,PROJECTS.indexOf(p))).join("");
 const CATS=["Todos","Sites","Instagram","Sistemas"];
 $("#pfFilters").innerHTML=CATS.map((c,i)=>`<button class="chip ${i===0?'active':''}" data-cat="${c}">${c}</button>`).join("");
 function renderPf(cat){const list=PROJECTS.filter(p=>cat==="Todos"||p.cat===cat);$("#pfGrid").innerHTML=list.length?list.map(p=>projCard(p,PROJECTS.indexOf(p))).join(""):`<div class="empty" style="grid-column:1/-1"><div class="ic"></div><b>Nenhum projeto nesta categoria ainda.</b><p>Que tal o seu ser o primeiro? <a href="#orcamento" data-go="orcamento" style="color:var(--blue)">Solicite um orçamento</a>.</p></div>`}
 renderPf("Todos");
 $("#pfFilters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;$$("#pfFilters .chip").forEach(c=>c.classList.remove("active"));b.classList.add("active");renderPf(b.dataset.cat)});
-function openProj(i){const p=PROJECTS[i];$("#modalBox").innerHTML=`<button class="close" onclick="closeModal()" aria-label="Fechar">✕</button><div class="proj-cover" style="background:${p.g};border-radius:14px;margin-bottom:20px">${p.n}</div><span class="proj-cat">${p.cat}${p.ctx?`<span class="proj-ctx">${p.ctx}</span>`:""}</span><h3 style="font-size:1.4rem;margin-bottom:14px">${p.d}</h3><h4 style="font-size:.92rem;margin-bottom:4px">O desafio</h4><p style="color:var(--text-2);font-size:.92rem;margin-bottom:14px">${p.prob}</p><h4 style="font-size:.92rem;margin-bottom:4px">A solução</h4><p style="color:var(--text-2);font-size:.92rem;margin-bottom:14px">${p.sol}</p><h4 style="font-size:.92rem;margin-bottom:4px">Principais funcionalidades</h4><p style="color:var(--text-2);font-size:.92rem;margin-bottom:16px">${p.feat}</p><div class="tags" style="margin-bottom:22px">${p.tech.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" onclick="closeModal();go('orcamento')">Quero um projeto assim</button>${p.url?`<a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener">Ver o projeto</a>`:""}</div>`;$("#modalBg").classList.add("open")}
+function openProj(i){const p=PROJECTS[i];$("#modalBox").innerHTML=`<button class="close" onclick="closeModal()" aria-label="Fechar">✕</button>${projCapa(p,"border-radius:14px;margin-bottom:20px")}<span class="proj-cat">${p.cat}${p.ctx?`<span class="proj-ctx">${p.ctx}</span>`:""}</span><h3 style="font-size:1.4rem;margin-bottom:14px">${p.d}</h3><h4 style="font-size:.92rem;margin-bottom:4px">O desafio</h4><p style="color:var(--text-2);font-size:.92rem;margin-bottom:14px">${p.prob}</p><h4 style="font-size:.92rem;margin-bottom:4px">A solução</h4><p style="color:var(--text-2);font-size:.92rem;margin-bottom:14px">${p.sol}</p><h4 style="font-size:.92rem;margin-bottom:4px">Principais funcionalidades</h4><p style="color:var(--text-2);font-size:.92rem;margin-bottom:16px">${p.feat}</p><div class="tags" style="margin-bottom:22px">${p.tech.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" onclick="closeModal();go('orcamento')">Quero um projeto assim</button>${p.url?`<a class="btn btn-ghost" href="${p.url}" target="_blank" rel="noopener">Ver o projeto</a>`:""}</div>`;$("#modalBg").classList.add("open")}
 function closeModal(){$("#modalBg").classList.remove("open")}
 $("#modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
