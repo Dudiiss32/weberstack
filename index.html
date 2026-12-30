@@ -481,6 +481,11 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
 .proj-cover-img{padding:0;overflow:hidden}
 .proj-cover-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 
+/* Resumo da página Sobre, no lugar do antigo bloco em estilo de código. */
+.resumo-lista{padding:var(--space-md) var(--space-lg)}
+.resumo-lista p{padding:0;border:0;margin:0 0 var(--space-sm);color:var(--color-ink);font-size:var(--text-sm)}
+.resumo-lista p:last-child{margin-bottom:0}
+
 /* ---------- Ilustrações em aquarela ---------- */
 .ilustra-destaque{margin:0 auto;max-width:460px}
 .ilustra-grid{display:grid;gap:var(--space-lg);grid-template-columns:repeat(3,1fr);margin-top:var(--space-lg)}
@@ -785,15 +790,15 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
           <p style="color:var(--text-2)">Acredito que tecnologia boa é aquela que aproxima: aproxima empresas de clientes, ideias de resultados e pessoas de novas oportunidades no ambiente digital.</p>
         </div>
         <div class="spec-card">
-          <h3 class="spec-title">quem_faz.json</h3>
-          <pre class="mono values">{
-  <span class="tok-f">"onde"</span>: <span class="tok-s">"Bento Gonçalves, RS"</span>,
-  <span class="tok-f">"atendimento"</span>: <span class="tok-s">"a região e todo o Brasil, remoto"</span>,
-  <span class="tok-f">"formacao"</span>: <span class="tok-s">"Técnico em Informática para Internet, IFRS"</span>,
-  <span class="tok-f">"cursando"</span>: <span class="tok-s">"Engenharia de Software, UCS"</span>,
-  <span class="tok-f">"trabalho"</span>: <span class="tok-s">"desenvolvedora em uma empresa de software"</span>,
-  <span class="tok-f">"no_ar"</span>: <span class="tok-s">"bellopratas925.com.br"</span>
-}</pre>
+          <h3 class="spec-title">em resumo</h3>
+          <div class="resumo-lista">
+            <p><strong>Onde estou:</strong> Bento Gonçalves, RS</p>
+            <p><strong>Atendimento:</strong> a região e todo o Brasil, de forma remota</p>
+            <p><strong>Formação:</strong> Técnica em Informática para Internet, IFRS</p>
+            <p><strong>Cursando:</strong> Engenharia de Software, UCS</p>
+            <p><strong>Trabalho:</strong> desenvolvedora em uma empresa de software</p>
+            <p><strong>No ar:</strong> bellopratas925.com.br</p>
+          </div>
         </div>
       </div>
     </div>
@@ -811,7 +816,7 @@ pre.values{padding:var(--space-lg);font-size:.82rem;line-height:2;color:var(--co
           <p style="color:var(--text-2);font-size:.86rem;margin-bottom:10px">Bento Gonçalves, RS &middot; atendo a região e todo o Brasil de forma remota</p>
           <p style="color:var(--text-2);font-size:.92rem;margin-bottom:14px">Trabalho como desenvolvedora em uma empresa de software e, na Weber Stack, cuido do seu projeto do começo ao fim. Na prática: um site que abre rápido no celular, um catálogo que o cliente usa sem se perder, o pedido chegando direto no seu WhatsApp e os dados do seu negócio protegidos.</p>
           <div class="tags" style="margin-bottom:14px"><span class="tag">Sites rápidos no celular</span><span class="tag">Catálogo e pedidos</span><span class="tag">Integração com WhatsApp</span><span class="tag">Painel para acompanhar</span><span class="tag">Segurança dos dados</span></div>
-          <p style="color:var(--text-2);font-size:.8rem;margin-bottom:18px">No código: HTML, CSS, JavaScript, Python, PL/SQL, Oracle APEX e AWS. A lista completa está na <a href="#perfil" data-go="perfil" style="color:var(--blue)">página de perfil</a>.</p>
+          <p style="color:var(--text-2);font-size:.8rem;margin-bottom:18px">As linguagens e ferramentas que eu uso estão na <a href="#perfil" data-go="perfil" style="color:var(--blue)">página de perfil</a>, se você tiver curiosidade.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-primary btn-sm" href="#perfil" data-go="perfil">Formação e cursos</a>
             <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/maria-eduarda-bello-weber-960641303/" target="_blank" rel="noopener">LinkedIn</a>
@@ -1141,9 +1146,9 @@ const SERVICES=[
  {ic:"i-cart",t:"Lojas virtuais",d:"Lojas online com catálogo, carrinho, pagamentos e painel administrativo."},
  {ic:"i-gear",t:"Sistemas web",d:"Sistemas personalizados para gestão, cadastros, relatórios, agendamentos e automação."},
  {ic:"i-phone",t:"Aplicativos mobile",d:"Apps para Android e iOS com interface moderna e integração com sistemas web."},
- {ic:"i-user",t:"Portfólios profissionais",d:"Portfólios para profissionais, estudantes, designers, fotógrafos e devs."},
+ {ic:"i-user",t:"Portfólios profissionais",d:"Portfólios para profissionais, estudantes, designers, fotógrafos e programadores."},
  {ic:"i-wrench",t:"Manutenção e suporte",d:"Atualização, correção, otimização e melhoria de sites e sistemas existentes."},
- {ic:"i-plug",t:"Integrações",d:"APIs, WhatsApp, redes sociais, mapas, pagamentos, e-mails e outros serviços."}
+ {ic:"i-plug",t:"Integrações",d:"Conecto o seu site ao WhatsApp, às redes sociais, a mapas, a pagamentos e a e-mails."}
 ];
 const PROJECTS=[
  /* Só projetos reais. */
